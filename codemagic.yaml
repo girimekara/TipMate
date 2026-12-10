@@ -12,6 +12,12 @@ workflows:
         script: |
           xcodebuild -version
           xcodebuild -list -project TipMate.xcodeproj
+      - name: Restore provisional app icon if missing
+        script: |
+          ICON="TipMate/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+          if [ ! -f "$ICON" ]; then
+            python3 -c "import base64,pathlib; pathlib.Path('$ICON').write_bytes(base64.b64decode(pathlib.Path('ci/AppIcon-1024.png.b64').read_text()))"
+          fi
       - name: Build for iOS Simulator (unsigned)
         script: |
           xcodebuild build \
